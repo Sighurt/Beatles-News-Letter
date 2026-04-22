@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Beetles</title>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  body {
+    background: #f0e8d0;
+    color: #1a1008;
+    font-family: 'IM Fell English', Georgia, serif;
+    max-width: 540px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 4rem;
+  }
+
+  .top-rule { border: none; border-top: 3px double #1a1008; margin-bottom: 2rem; }
+  .bot-rule { border: none; border-top: 1px solid #1a1008; margin-top: 2.5rem; }
+
+  h1 {
+    font-family: 'Special Elite', monospace;
+    font-size: 3.4rem;
+    text-align: center;
+    letter-spacing: 0.12em;
+    line-height: 1;
+    margin: 0 0 0.3rem;
+  }
+
+  .sub {
+    text-align: center;
+    font-style: italic;
+    font-size: 0.9rem;
+    color: #5a3e20;
+    margin-bottom: 2rem;
+  }
+
+  p {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: #3b2810;
+    margin-bottom: 1.25rem;
+  }
+
+  .signup-label {
+    font-family: 'Special Elite', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    display: block;
+    margin: 2rem 0 0.6rem;
+  }
+
+  .signup-row {
+    display: flex;
+    border: 1.5px solid #1a1008;
+  }
+
+  input[type="email"] {
+    flex: 1;
+    padding: 0.6rem 0.75rem;
+    font-family: 'IM Fell English', serif;
+    font-size: 0.95rem;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #1a1008;
+  }
+  input[type="email"]::placeholder { color: #9a7a50; }
+
+  button {
+    padding: 0.6rem 1rem;
+    background: #1a1008;
+    color: #f0e8d0;
+    border: none;
+    font-family: 'Special Elite', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    cursor: pointer;
+    text-transform: uppercase;
+  }
+  button:hover { background: #8B1a0e; }
+
+  .fine {
+    font-style: italic;
+    font-size: 0.75rem;
+    color: #9a7a50;
+    margin-top: 0.4rem;
+    margin-bottom: 0;
+  }
+
+  .success {
+    display: none;
+    font-style: italic;
+    color: #5a3e20;
+    font-size: 0.9rem;
+    margin-top: 0.75rem;
+  }
+
+  footer {
+    margin-top: 2.5rem;
+    font-family: 'Special Elite', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #9a7a50;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<hr class="top-rule">
+
+<h1>THE BEATLES</h1>
+<p class="sub">The Greatest Band in Human History - The Beatles</p>
+
+<p>Four lads, a couple of guitars, and a sound that nobody had heard before. Get a weekly glimps of The Beatles discography.</p>
+
+<hr class="bot-rule">
+
+<span class="signup-label">Get the newsletter</span>
+<div class="signup-row">
+  <input type="email" id="em" placeholder="your@email.com">
+  <button onclick="go()">Sign Up</button>
+</div>
+<p class="fine">Weekly Song Recommendations by The Beatles</p>
+<p class="success" id="ok">Get ready for some great music!</p>
+
+<footer>An Email Letter by Benjamin Mulak</footer>
+
+<script>
+  function go() {
+    var v = document.getElementById('em').value;
+    if (!v || !v.includes('@')) { document.getElementById('em').focus(); return; }
+    document.querySelector('.signup-row').style.display = 'none';
+    document.querySelector('.fine').style.display = 'none';
+    document.getElementById('ok').style.display = 'block';
+  }
+  document.getElementById('em').addEventListener('keydown', function(e){ if(e.key==='Enter') go(); });
+
+  const email = {v};
+  const jsonString = JSON.stringify(email);
+
+  const fs = require("fs");
+
+  fs.writeFileSync("data.json", JSON.stringify(email, null, 2));
+</script>
+
+</body>
+</html>
